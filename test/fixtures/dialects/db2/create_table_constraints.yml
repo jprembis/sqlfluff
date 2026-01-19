@@ -1,0 +1,92 @@
+# YML test files are auto-generated from SQL files and should not be edited by
+# hand. To help enforce this, the "hash" field in the file must match a hash
+# computed by SQLFluff when running the tests. Please run
+# `python test/generate_parse_fixture_yml.py`  to generate them after adding or
+# altering SQL files.
+_hash: 9d365b858edf54d9d7018ab6e3ef5028d7d6afabf8619148e35064410cf20c69
+file:
+  statement:
+    create_table_statement:
+    - keyword: CREATE
+    - keyword: TABLE
+    - table_reference:
+        naked_identifier: generated_examples
+    - bracketed:
+      - start_bracket: (
+      - column_definition:
+        - naked_identifier: EMP_ROWID
+        - data_type:
+            data_type_identifier: ROWID
+        - column_constraint_segment:
+          - keyword: NOT
+          - keyword: 'NULL'
+        - column_constraint_segment:
+          - keyword: GENERATED
+          - keyword: ALWAYS
+      - comma: ','
+      - column_definition:
+          naked_identifier: EMPNO
+          data_type:
+            data_type_identifier: INTEGER
+          column_constraint_segment:
+          - keyword: GENERATED
+          - keyword: ALWAYS
+          - keyword: AS
+          - keyword: IDENTITY
+      - comma: ','
+      - column_definition:
+        - naked_identifier: sys_start
+        - data_type:
+            keyword: TIMESTAMP
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '12'
+                end_bracket: )
+        - column_constraint_segment:
+          - keyword: NOT
+          - keyword: 'NULL'
+        - column_constraint_segment:
+          - keyword: GENERATED
+          - keyword: ALWAYS
+          - keyword: AS
+          - keyword: ROW
+          - keyword: BEGIN
+      - comma: ','
+      - column_definition:
+        - naked_identifier: sys_end
+        - data_type:
+            keyword: TIMESTAMP
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '12'
+                end_bracket: )
+        - column_constraint_segment:
+          - keyword: NOT
+          - keyword: 'NULL'
+        - column_constraint_segment:
+          - keyword: GENERATED
+          - keyword: ALWAYS
+          - keyword: AS
+          - keyword: ROW
+          - keyword: END
+      - comma: ','
+      - column_definition:
+          naked_identifier: create_id
+          data_type:
+            keyword: TIMESTAMP
+            bracketed_arguments:
+              bracketed:
+                start_bracket: (
+                numeric_literal: '12'
+                end_bracket: )
+          column_constraint_segment:
+          - keyword: GENERATED
+          - keyword: ALWAYS
+          - keyword: AS
+          - keyword: TRANSACTION
+          - keyword: START
+          - keyword: ID
+      - end_bracket: )
+  statement_terminator: ;

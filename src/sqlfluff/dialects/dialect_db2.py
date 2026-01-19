@@ -112,6 +112,44 @@ db2_dialect.replace(
         Ref("SingleIdentifierGrammar"),
         Ref("DropBehaviorGrammar", optional=True),
     ),
+    ColumnGeneratedGrammar=OneOf(
+        Sequence(
+            "GENERATED",
+            OneOf(
+                Sequence(
+                    OneOf(
+                        "ALWAYS",
+                        Sequence("BY", "DEFAULT"),
+                        optional=True,
+                    ),
+                    OneOf(
+                        Ref("IdentityOptionsGrammar"),
+                        Sequence(
+                            "FOR",
+                            "EACH",
+                            "ROW",
+                            "ON",
+                            "UPDATE",
+                            "AS",
+                            "ROW",
+                            "CHANGE",
+                            "TIMESTAMP",
+                        ),
+                        optional=True,
+                    ),
+                ),
+                Sequence(
+                    Ref.keyword("ALWAYS", optional=True),
+                    "AS",
+                    OneOf(
+                        Bracketed(Ref("GeneratedExpressionGrammar")),
+                        Sequence("TRANSACTION", "START", "ID"),
+                        Sequence("ROW", OneOf("BEGIN", "START", "END")),
+                    ),
+                ),
+            ),
+        ),
+    ),
 )
 
 
@@ -233,6 +271,56 @@ db2_dialect.add(
                 "USER",
             ),
         ),
+    ),
+    IdentityOptionsGrammar=Sequence(
+        "AS",
+        "IDENTITY",
+        Bracketed(
+            AnySetOf(
+                Sequence("START", "WITH", Ref("NumericLiteralSegment")),
+                Sequence("INCREMENT", "BY", Ref("NumericLiteralSegment")),
+                Ref("SequenceMinValueGrammar"),
+                Ref("SequenceMaxValueGrammar"),
+                Sequence(
+                    Ref.keyword("NO", optional=True),
+                    "CYCLE",
+                ),
+                OneOf(
+                    Sequence("NO", "CACHE"),
+                    Sequence("CACHE", Ref("NumericLiteralSegment")),
+                ),
+                Sequence(
+                    Ref.keyword("NO", optional=True),
+                    "ORDER",
+                ),
+            ),
+            optional=True,
+        ),
+    ),
+    NondeterministicExpressionGrammar=OneOf(
+        Sequence("DATA", "CHANGE", "OPERATION"),
+        Sequence(
+            "CURRENT",
+            OneOf(
+                "CLIENT_ACCTNG",
+                "CLIENT_APPLNAME",
+                "CLIENT_CORR_TOKEN",
+                "CLIENT_WRKSTNNAME",
+                "SERVER",
+                "SQLID",
+            ),
+        ),
+        "SESSION_USER",
+        "USER",
+        Sequence(
+            "SYSIBM",
+            Ref("DotSegment"),
+            OneOf("PACKAGE_NAME", "PACKAGE_SCHEMA", "PACKAGE_VERSION"),
+        ),
+    ),
+    GeneratedExpressionGrammar=OneOf(
+        Ref("BaseExpressionElementGrammar"),
+        Ref("NondeterministicExpressionGrammar"),
     ),
     XmlIndexSpecificationGrammar=Sequence(
         "GENERATE",
